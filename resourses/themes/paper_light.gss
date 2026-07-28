@@ -1,0 +1,84 @@
+/* GLOBAL SETTINGS */
+QWidget {
+    background-color: #F5F7FA;
+    color: #2E3440;
+    font-family: "Segoe UI", Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+/* SIDEBAR & PREVIEW CONTAINERS */
+QFrame#sidebarFrame, QFrame#previewFrame {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #E4E7EB;
+}
+
+/* TYPOGRAPHY */
+QLabel#titleLabel {
+    font-size: 18px;
+    font-weight: 800;
+    color: #5E81AC; /* Deep Blue */
+    margin-bottom: 10px;
+}
+
+/* INPUT WIDGETS */
+QComboBox, QSpinBox {
+    background-color: #F5F7FA;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 6px 10px;
+    color: #334155;
+}
+
+QComboBox:hover, QSpinBox:hover {
+    border: 1px solid #81A1C1;
+}
+
+QComboBox::drop-down {
+    border: none;
+    padding-right: 10px;
+}
+
+/* STANDARD BUTTONS */
+QPushButton {
+    background-color: #F8FAFC;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 10px 15px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #F1F5F9;
+    border: 1px solid #94A3B8;
+}
+
+QPushButton:pressed {
+    background-color: #E2E8F0;
+}
+
+/* PRIMARY ACTION BUTTON (Export to PDF) */
+QPushButton#primaryActionBtn {
+    background-color: #5E81AC;
+    border: 1px solid #5E81AC;
+    color: #FFFFFF;
+}
+
+QPushButton#primaryActionBtn:hover {
+    background-color: #81A1C1;
+    border: 1px solid #81A1C1;
+}
+
+/* CHECKBOX */
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    background-color: #F5F7FA;
+}
+QCheckBox::indicator:checked {
+    background-color: #5E81AC;
+    border: 1px solid #5E81AC;
+}

@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+	<!-- Add your resources here, for example: -->
+	<!-- <file>images/logo.png</file> -->
+  </qresource>
+</RCC>

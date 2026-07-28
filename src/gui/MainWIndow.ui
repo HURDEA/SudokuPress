@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1024</width>
+    <height>768</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>SudokuPress</string>
+  </property>
+  <property name="styleSheet">
+   <string>/* GLOBAL SETTINGS */
+QWidget {
+    background-color: #2E3440;
+    color: #ECEFF4;
+    font-family: &quot;Segoe UI&quot;, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+/* SIDEBAR &amp; PREVIEW CONTAINERS */
+QFrame#sidebarFrame {
+    background-color: #3B4252;
+    border-radius: 8px;
+    border: 1px solid #434C5E;
+}
+
+/* TYPOGRAPHY */
+QLabel#titleLabel {
+    font-size: 18px;
+    font-weight: 800;
+    color: #88C0D0;
+    margin-bottom: 10px;
+}
+
+/* INPUT WIDGETS */
+QComboBox, QSpinBox {
+    background-color: #2E3440;
+    border: 1px solid #4C566A;
+    border-radius: 4px;
+    padding: 6px 10px;
+    color: #D8DEE9;
+}
+
+QComboBox:hover, QSpinBox:hover {
+    border: 1px solid #88C0D0;
+}
+
+QComboBox::drop-down {
+    border: none;
+    padding-right: 10px;
+}
+
+/* STANDARD BUTTONS */
+QPushButton {
+    background-color: #434C5E;
+    color: #ECEFF4;
+    border: 1px solid #4C566A;
+    border-radius: 4px;
+    padding: 10px 15px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #4C566A;
+    border: 1px solid #81A1C1;
+}
+
+QPushButton:pressed {
+    background-color: #3B4252;
+}
+
+/* PRIMARY ACTION BUTTON */
+QPushButton#btnExportPdf {
+    background-color: #5E81AC;
+    border: 1px solid #5E81AC;
+    color: #ECEFF4;
+}
+
+QPushButton#btnExportPdf:hover {
+    background-color: #81A1C1;
+    border: 1px solid #88C0D0;
+}
+
+/* CHECKBOX */
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #4C566A;
+    border-radius: 4px;
+    background-color: #2E3440;
+}
+QCheckBox::indicator:checked {
+    background-color: #88C0D0;
+    border: 1px solid #88C0D0;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>20</number>
+    </property>
+    <property name="leftMargin">
+     <number>20</number>
+    </property>
+    <property name="topMargin">
+     <number>20</number>
+    </property>
+    <property name="rightMargin">
+     <number>20</number>
+    </property>
+    <property name="bottomMargin">
+     <number>20</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>300</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>300</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text">
+          <string>Generation Settings</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblDifficulty">
+         <property name="text">
+          <string>Difficulty</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboDifficulty">
+         <item>
+          <property name="text">
+           <string>Easy</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Medium</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Hard</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Expert</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblLayout">
+         <property name="text">
+          <string>Page Format</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboLayout">
+         <item>
+          <property name="text">
+           <string>A4 (4 Puzzles / Page)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>A5 (2 Puzzles / Page)</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblCount">
+         <property name="text">
+          <string>Number of Puzzles</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinCount">
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>500</number>
+         </property>
+         <property name="value">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="checkSolutions">
+         <property name="text">
+          <string>Include Solution Booklet</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnGeneratePreview">
+         <property name="text">
+          <string>Generate Preview</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="workspaceLayout">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item>
+       <layout class="QVBoxLayout" name="previewLayout">
+        <item>
+         <widget class="QLabel" name="lblPreviewPlaceholder">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="text">
+           <string>Preview Area Ready</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="actionBarLayout">
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnPrint">
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Direct Print</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnExportPdf">
+          <property name="minimumSize">
+           <size>
+            <width>140</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Export to PDF</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
