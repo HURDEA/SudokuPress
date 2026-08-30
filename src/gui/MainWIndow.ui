@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1024</width>
-    <height>768</height>
+    <width>1100</width>
+    <height>800</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>SudokuPress</string>
+   <string>SudokuPress Publisher</string>
   </property>
   <property name="styleSheet">
    <string>/* GLOBAL SETTINGS */
@@ -26,15 +26,33 @@ QWidget {
 QFrame#sidebarFrame {
     background-color: #3B4252;
     border-radius: 8px;
-    border: 1px solid #434C5E;
+    border: 1px solid #4C566A;
 }
 
 /* TYPOGRAPHY */
 QLabel#titleLabel {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
     color: #88C0D0;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+/* GROUP BOXES (UX Hierarchy) */
+QGroupBox {
+    font-weight: 600;
+    color: #8FBCBB;
+    border: 1px solid #4C566A;
+    border-radius: 6px;
+    margin-top: 14px;
+    padding-top: 15px;
+    padding-bottom: 5px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 12px;
+    top: 0px;
 }
 
 /* INPUT WIDGETS */
@@ -44,6 +62,7 @@ QComboBox, QSpinBox {
     border-radius: 4px;
     padding: 6px 10px;
     color: #D8DEE9;
+    min-height: 20px;
 }
 
 QComboBox:hover, QSpinBox:hover {
@@ -87,12 +106,19 @@ QPushButton#btnExportPdf:hover {
 }
 
 /* CHECKBOX */
+QCheckBox {
+    spacing: 8px;
+    font-weight: 500;
+}
 QCheckBox::indicator {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     border: 1px solid #4C566A;
     border-radius: 4px;
     background-color: #2E3440;
+}
+QCheckBox::indicator:hover {
+    border: 1px solid #88C0D0;
 }
 QCheckBox::indicator:checked {
     background-color: #88C0D0;
@@ -120,13 +146,13 @@ QCheckBox::indicator:checked {
      <widget class="QFrame" name="sidebarFrame">
       <property name="minimumSize">
        <size>
-        <width>300</width>
+        <width>320</width>
         <height>0</height>
        </size>
       </property>
       <property name="maximumSize">
        <size>
-        <width>300</width>
+        <width>320</width>
         <height>16777215</height>
        </size>
       </property>
@@ -137,93 +163,151 @@ QCheckBox::indicator:checked {
        <property name="spacing">
         <number>15</number>
        </property>
+       <property name="leftMargin">
+        <number>15</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>15</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
        <item>
         <widget class="QLabel" name="titleLabel">
          <property name="text">
-          <string>Generation Settings</string>
+          <string>Generation Studio</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="lblDifficulty">
-         <property name="text">
-          <string>Difficulty</string>
+        <widget class="QGroupBox" name="groupFormat">
+         <property name="title">
+          <string>Document Formatting</string>
          </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboDifficulty">
-         <item>
-          <property name="text">
-           <string>Easy</string>
+         <layout class="QVBoxLayout" name="verticalLayout_2">
+          <property name="spacing">
+           <number>10</number>
           </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>Medium</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>Hard</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>Expert</string>
-          </property>
-         </item>
+          <item>
+           <widget class="QLabel" name="lblDifficulty">
+            <property name="text">
+             <string>Target Difficulty</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboDifficulty">
+            <property name="toolTip">
+             <string>Determines the logical complexity required to solve the puzzle.</string>
+            </property>
+            <item>
+             <property name="text">
+              <string>Easy</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Medium</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Hard</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Expert</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblLayout">
+            <property name="text">
+             <string>Paper Size &amp; Density</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboLayout">
+            <property name="toolTip">
+             <string>Sets the physical paper dimensions and grid density per page.</string>
+            </property>
+            <item>
+             <property name="text">
+              <string>A4 (4 Puzzles / Page)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>A5 (2 Puzzles / Page)</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="lblLayout">
-         <property name="text">
-          <string>Page Format</string>
+        <widget class="QGroupBox" name="groupScope">
+         <property name="title">
+          <string>Generation Scope</string>
          </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboLayout">
-         <item>
-          <property name="text">
-           <string>A4 (4 Puzzles / Page)</string>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <property name="spacing">
+           <number>15</number>
           </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>A5 (2 Puzzles / Page)</string>
-          </property>
-         </item>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="lblCount">
-         <property name="text">
-          <string>Number of Puzzles</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QSpinBox" name="spinCount">
-         <property name="minimum">
-          <number>1</number>
-         </property>
-         <property name="maximum">
-          <number>500</number>
-         </property>
-         <property name="value">
-          <number>100</number>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="checkSolutions">
-         <property name="text">
-          <string>Include Solution Booklet</string>
-         </property>
-         <property name="checked">
-          <bool>true</bool>
-         </property>
+          <item>
+           <widget class="QLabel" name="lblCount">
+            <property name="text">
+             <string>Total Puzzle Count</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spinCount">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>1000</number>
+            </property>
+            <property name="value">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="checkSolutions">
+            <property name="toolTip">
+             <string>Automatically solves all generated puzzles and appends an Answer Key section to the end of the document.</string>
+            </property>
+            <property name="text">
+             <string>Append Solution Key</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="checkWorksheet">
+            <property name="toolTip">
+             <string>Adds Name and Date fields to each puzzle for educational or classroom distribution.</string>
+            </property>
+            <property name="text">
+             <string>Educational Worksheet Mode</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </widget>
        </item>
        <item>
@@ -241,8 +325,11 @@ QCheckBox::indicator:checked {
        </item>
        <item>
         <widget class="QPushButton" name="btnGeneratePreview">
+         <property name="toolTip">
+          <string>Generates a single puzzle to preview the selected difficulty logic.</string>
+         </property>
          <property name="text">
-          <string>Generate Preview</string>
+          <string>Test Generation (Preview)</string>
          </property>
         </widget>
        </item>
@@ -293,7 +380,7 @@ QCheckBox::indicator:checked {
          <widget class="QPushButton" name="btnPrint">
           <property name="minimumSize">
            <size>
-            <width>120</width>
+            <width>140</width>
             <height>0</height>
            </size>
           </property>
@@ -306,12 +393,12 @@ QCheckBox::indicator:checked {
          <widget class="QPushButton" name="btnExportPdf">
           <property name="minimumSize">
            <size>
-            <width>140</width>
-            <height>0</height>
+            <width>160</width>
+            <height>45</height>
            </size>
           </property>
           <property name="text">
-           <string>Export to PDF</string>
+           <string>Publish to PDF</string>
           </property>
          </widget>
         </item>
